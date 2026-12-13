@@ -2,6 +2,12 @@
 
 Every change that matters to someone running Partwise lands here, newest first. Loosely Keep a Changelog style, with semantic versioning.
 
+## [Unreleased]
+
+### Changed
+
+- The fixture check now shows the first differing line with short previews of the built and on-disk text.
+
 ## [0.1.0]
 
 The first public cut. The hard parts work for real.

@@ -457,6 +457,21 @@ function treeFiles(root) {
   return out.sort();
 }
 
+function firstDifference(want, got) {
+  const built = want.toString('utf8').split('\n');
+  const disk = got.toString('utf8').split('\n');
+  let i = 0;
+  while (i < built.length && built[i] === disk[i]) i++;
+  const show = (text) => text === undefined ? '<end of file>' : JSON.stringify(text);
+  const a = show(built[i]), b = show(disk[i]);
+  // Keep the mismatch visible even when the lines share a long prefix.
+  let column = 0;
+  while (column < a.length && a[column] === b[column]) column++;
+  const start = column < 80 ? 0 : column - 32;
+  const clip = (s) => (start ? '...' : '') + s.slice(start, start + 80) + (s.length > start + 80 ? '...' : '');
+  return `  line ${i + 1}\n  built: ${clip(a)}\n  disk:  ${clip(b)}`;
+}
+
 const args = process.argv.slice(2);
 const mode = args.length === 0 ? '--write' : args[0];
 if (args.length > 1 || !['--write', '--check', '--list'].includes(mode)) {
@@ -486,7 +501,8 @@ try {
     const want = fs.readFileSync(path.join(tmp, ...r.split('/'))), got = fs.readFileSync(path.join(HERE, ...r.split('/')));
     if (want.equals(got)) continue;
     const lf = Buffer.from(got.toString('utf8').replace(/\r\n/g, '\n'), 'utf8');
-    problems.push(lf.equals(want) ? `changed: tests/fixtures/${r} (only CRLF line endings: check it out with LF, for example tests/fixtures/** text eol=lf)` : `changed: tests/fixtures/${r}`);
+    const hint = lf.equals(want) ? ' (only CRLF line endings: check it out with LF, for example tests/fixtures/** text eol=lf)' : '';
+    problems.push(`changed: tests/fixtures/${r}${hint}\n${firstDifference(want, got)}`);
   }
   for (const r of have) if (!built.includes(r)) problems.push(`extra: tests/fixtures/${r}`);
 } finally {
