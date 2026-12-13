@@ -1,0 +1,28 @@
+{
+  "brief": "Add a 7 MB size limit to the welcome screen upload in Project A, and a test for it.",
+  "verdicts": [
+    {
+      "round": 1,
+      "verdict": "REVISE",
+      "notes": "A file over 7 MB still uploads through the welcome screen.",
+      "evidence": "line 1",
+      "seat": "worker-7",
+      "time": "2025-06-02T12:26:00.000Z",
+      "head": "eea373f74a2da0f7f93a363d479edc5cdd65e53f"
+    },
+    {
+      "round": 2,
+      "verdict": "REVISE",
+      "notes": "The limit holds now, but tests/core/juniper-kelp.mjs does not try a file just over it.",
+      "evidence": "line 2",
+      "seat": "worker-7",
+      "time": "2025-06-02T13:48:00.000Z",
+      "head": "ecd1fe609ecd0f82d800cf832cc1ed405ee57ef2"
+    }
+  ],
+  "pause": {
+    "rule": "write-outside",
+    "reason": "held a write to <home>/pebble/zinnia-amber.txt, outside the part's worktree"
+  },
+  "fixPass": "The welcome screen refuses a file just over 7 MB, and tests/core/juniper-kelp.mjs covers it."
+}

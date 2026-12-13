@@ -1,0 +1,34 @@
+{
+  "_note": "Made-up GET /api/tasks and GET /api/tasks/<id> answers, shaped after dashboard/lib/vm/tasks.js. Every name is invented; {winhome}, {posixhome}, {drive} and {scheme} are filled in by the tests at run time.",
+  "tasks": [
+    { "id": "20260105-0412-9c1d", "title": "Lumenwick export dialog polish", "summaryLine": "Cancel button and a calmer progress bar", "project": "Lumenwick", "mode": "fleet", "status": "running", "rigor": "thorough", "seat": "quillpine-zephra", "priority": 2, "counts": { "total": 3, "done": 1, "running": 1, "failed": 0, "needsInput": 0, "waiting": 0 }, "created": "2026-01-05T17:02:00.000Z", "updated": "2026-01-05T18:58:00.000Z" },
+    { "id": "20260106-0815-1b9a", "title": "Tidewell Notes sync retry", "summaryLine": "Retry the sync after a dropped link", "project": "Tidewell Notes", "mode": "direct", "status": "needs_input", "rigor": "quick", "seat": "marrowfen-kolbe", "priority": 1, "counts": { "total": 2, "done": 0, "running": 1, "failed": 0, "needsInput": 1, "waiting": 0 }, "created": "2026-01-06T08:15:00.000Z", "updated": "2026-01-06T09:02:00.000Z" },
+    { "id": "20260104-2240-0c55", "title": "Ask Tobias Wrenfield about the Paperheron launch date", "summaryLine": "One question for the owner", "project": "orchardine-portal", "mode": "fleet", "status": "done", "rigor": "quick", "seat": "quillpine-ottilie", "priority": 3, "counts": { "total": 1, "done": 1, "running": 0, "failed": 0, "needsInput": 0, "waiting": 0 }, "created": "2026-01-04T22:40:00.000Z", "updated": "2026-01-04T23:05:00.000Z" },
+    { "id": "20260105-1015-3f3f", "title": "Quillpine listing review", "summaryLine": "Check the listing copy", "project": "Driftcalc", "mode": "night", "status": "quillpine-special", "rigor": "thorough", "seat": "marrowfen-brannock", "priority": 2, "counts": { "total": 1, "done": 0, "running": 0, "failed": 1, "needsInput": 0, "waiting": 0 }, "created": "2026-01-05T10:15:00.000Z", "updated": "2026-01-05T11:40:00.000Z" }
+  ],
+  "detail": {
+    "id": "20260105-0412-9c1d",
+    "title": "Lumenwick export dialog polish",
+    "text": "Polish the Lumenwick export dialog in {winhome}\\Work Bench\\Quill Studio",
+    "summaryLine": "Cancel button and a calmer progress bar",
+    "project": "Lumenwick",
+    "mode": "fleet",
+    "status": "running",
+    "kind": "task",
+    "seat": "quillpine-zephra",
+    "priority": 2,
+    "repo": "{winhome}\\Work Bench\\Quill Studio",
+    "url": "{scheme}quillpine.example/tasks/20260105-0412-9c1d",
+    "created": "2026-01-05T17:02:00.000Z",
+    "updated": "2026-01-05T18:58:00.000Z",
+    "took": "1 h 42 min",
+    "costText": "$12.50 of $40",
+    "report": "## So far\n- the cancel button is in, checked on relay.marrowfen.example",
+    "parts": [
+      { "n": 1, "title": "Lumenwick export dialog cancel button", "summary": "One button and one test", "owner": "quillpine-kolbe", "status": "done", "branch": "task/20260105-0412-9c1d-p1", "files": ["src/export.ts"], "workedMin": 47, "took": "47 min", "critic": { "round": 1, "verdict": "PASS", "notes": "Looks good. Checked on relay.marrowfen.example with tobias.wren@example.com signed in.", "seat": "marrowfen-zephra", "time": "2026-01-05T17:55:00.000Z" }, "attempts": [{ "kind": "work", "seat": "quillpine-kolbe", "started": "2026-01-05T17:05:00.000Z", "ended": "2026-01-05T17:52:00.000Z" }, { "kind": "critic", "seat": "marrowfen-zephra", "started": "2026-01-05T17:52:00.000Z", "ended": "2026-01-05T17:55:00.000Z" }], "landing": { "state": "landing", "text": "Lumenwick export dialog cancel button is in the merge queue" }, "overrun": null },
+      { "n": 2, "title": "Tidy the Lumenwick export dialog", "summary": "Spacing and labels", "owner": "quillpine-zephra", "status": "reviewing", "workedMin": 64, "took": "3m 20s", "logTail": "tidying {posixhome}/marrowfen/repo/src/export.ts", "critic": { "round": 2, "verdict": "REVISE", "notes": "Path {posixhome}/marrowfen/repo/src/export.ts still names Driftcalc.", "seat": "marrowfen-kolbe", "time": "2026-01-05T19:01:00.000Z" }, "attempts": [{ "kind": "work", "seat": "quillpine-zephra", "started": "2026-01-05T17:54:00.000Z", "ended": "2026-01-05T18:58:00.000Z" }, { "kind": "critic", "seat": "marrowfen-kolbe", "started": "2026-01-05T18:58:00.000Z", "ended": "2026-01-05T19:01:00.000Z" }], "overrun": { "state": "asked", "workedMin": 64, "askedAt": "2026-01-05T18:54:00.000Z", "leftMin": 15, "status": "running", "splitTo": null, "splitSeat": null } },
+      { "n": 3, "title": "Check the Lumenwick export dialog", "summary": "A last look before it lands", "owner": "quillpine-relief", "status": "queued", "workedMin": 0, "took": null, "critic": { "round": 1, "verdict": "FAIL", "notes": "The progress bar stalls at 90%", "seat": "marrowfen-kolbe", "time": "2026-01-05T19:03:00.000Z" }, "attempts": [], "overrun": null }
+    ],
+    "messages": [{ "time": "2026-01-05T17:52:00.000Z", "from": "quillpine-kolbe", "text": "Part 1 done; notes in {drive}\\scratch\\lumenwick-cache", "part": 1 }]
+  }
+}

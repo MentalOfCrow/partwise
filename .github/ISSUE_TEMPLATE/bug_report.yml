@@ -1,0 +1,82 @@
+name: Bug report
+description: Partwise did something it should not have. Walk us through it.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before you paste anything, scrub it. No tokens, no keys, no passwords, no email addresses, no real paths, no hostnames. Swap them for placeholders like `<your folder>`, Project A or host-1. Logs and screenshots too: the dashboard's streamer mode, in the top bar, turns names, emails and paths into labels for you.
+
+        Found a security hole? Not here. Public issues are where bugs get fixed, not where exploits get famous. Report it privately, the way SECURITY.md in the repo root says.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, and what Partwise did instead. Plain words are fine.
+      placeholder: I approved a land and the part just sat in the queue.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Ideally on a fresh clone with made-up data, so anyone can follow along.
+      placeholder: |
+        Start the server.
+        Add a task with a made-up title.
+        Watch it do the weird thing.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: What should have happened instead.
+    validations:
+      required: true
+  - type: input
+    id: partwise-version
+    attributes:
+      label: Partwise version
+      description: The release tag, or the commit you ran.
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: node-version
+    attributes:
+      label: Node version
+      description: What `node --version` prints.
+    validations:
+      required: true
+  - type: input
+    id: git-version
+    attributes:
+      label: git version
+      description: What `git --version` prints.
+    validations:
+      required: true
+  - type: input
+    id: claude-version
+    attributes:
+      label: Claude Code version
+      description: What `claude --version` prints.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Only the lines that matter, scrubbed first. This box formats them as code, so skip the backticks.
+      render: text

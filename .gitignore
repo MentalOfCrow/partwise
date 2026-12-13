@@ -1,0 +1,24 @@
+# What never goes into git.
+
+# the state folder: tasks, runtime, comms and the dashboard data
+.partwise/
+
+# secrets and local env files
+.env
+*.env
+.env.*
+!.env.example
+
+# your own config (config/partwise.example.json documents it)
+config/*.local.json
+
+# dependencies and worktrees
+node_modules/
+worktrees/
+
+# build output and logs (dashboard/app is built from dashboard/app-src)
+dashboard/app/
+dist/
+build/
+coverage/
+*.log

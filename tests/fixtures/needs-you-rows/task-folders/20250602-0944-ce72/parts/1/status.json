@@ -1,0 +1,32 @@
+{
+  "n": 1,
+  "title": "Tidy the export button copy",
+  "owner": "worker-6",
+  "kind": "code",
+  "status": "needs_input",
+  "round": 1,
+  "maxRounds": 2,
+  "attempts": [],
+  "branch": "agents/worker-6/20250602-0944-ce72-p1",
+  "base": "main",
+  "critic": {
+    "round": 1,
+    "verdict": "PASS",
+    "notes": "The export button copy reads well.",
+    "evidence": "",
+    "seat": "worker-4",
+    "time": "2025-06-02T10:14:00.000Z",
+    "head": "e628aef1da862edd476ec0a527a5af733cbf5b64"
+  },
+  "needsInput": {
+    "question": "Land part 1 (branch agents/worker-6/20250602-0944-ce72-p1 at e628aef)? Its critic said PASS on that commit.",
+    "asked": "2025-06-02T11:00:00.000Z",
+    "seat": "worker-6",
+    "blocked": [
+      {
+        "action": "land agents/worker-6/20250602-0944-ce72-p1 at e628aef1da862edd476ec0a527a5af733cbf5b64",
+        "reason": "landing waits for your yes"
+      }
+    ]
+  }
+}

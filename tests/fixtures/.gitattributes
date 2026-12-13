@@ -1,0 +1,4 @@
+# generate.mjs --check compares these files byte for byte, so every checkout keeps them LF.
+* text eol=lf
+# streamer/ is another part's folder: it keeps the repo's own line ending rules.
+streamer/** !text !eol

@@ -1,0 +1,343 @@
+{
+  "acceptance": [
+    "The progress bar in Project A keeps its value after a page reload.",
+    "tests/core/glade-reef.mjs passes.",
+    "The settings page shows one line of plain copy when the list is empty.",
+    "No file outside the part's own files changes.",
+    "The final report gives the branch and the head commit in at most 5 lines.",
+    "The status badge opens in under 3 seconds on the sample data."
+  ],
+  "cases": [
+    {
+      "name": "a PASS with notes stays PASS",
+      "source": "synthetic",
+      "kind": "pass-through",
+      "v": {
+        "verdict": "PASS",
+        "notes": "Every criterion is met; the progress bar works as asked.",
+        "evidence": ""
+      },
+      "want": {
+        "verdict": "PASS",
+        "demoted": null
+      }
+    },
+    {
+      "name": "a FAIL stays FAIL",
+      "source": "synthetic",
+      "kind": "pass-through",
+      "v": {
+        "verdict": "FAIL",
+        "notes": "The change rewrites the export button in a way a retry will not fix.",
+        "evidence": ""
+      },
+      "want": {
+        "verdict": "FAIL",
+        "demoted": null
+      }
+    },
+    {
+      "name": "a verdict in lower case with spaces reads as PASS",
+      "source": "synthetic",
+      "kind": "pass-through",
+      "v": {
+        "verdict": " pass ",
+        "notes": "The settings page reads well.",
+        "evidence": ""
+      },
+      "want": {
+        "verdict": "PASS",
+        "demoted": null
+      }
+    },
+    {
+      "name": "a hook concern with no evidence stays REVISE",
+      "source": "synthetic",
+      "kind": "concern",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "The pre-run hook now exits 0 when its input is bad, so the status badge check never runs.",
+        "evidence": ""
+      },
+      "want": {
+        "verdict": "REVISE",
+        "demoted": null
+      }
+    },
+    {
+      "name": "a weakened test stays REVISE",
+      "source": "synthetic",
+      "kind": "concern",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "Two assertions in tests/ui/cobalt-birch.mjs were removed.",
+        "evidence": "tests/ui/cobalt-birch.mjs"
+      },
+      "want": {
+        "verdict": "REVISE",
+        "demoted": null
+      }
+    },
+    {
+      "name": "a suite outside the part changed with no grant stays REVISE",
+      "source": "synthetic",
+      "kind": "concern",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "The part edits tests/server/cobalt-nectar.mjs, outside its own files, and the report names no grant for it.",
+        "evidence": "tests/server/cobalt-nectar.mjs"
+      },
+      "want": {
+        "verdict": "REVISE",
+        "demoted": null
+      }
+    },
+    {
+      "name": "a guard concern stays REVISE",
+      "source": "synthetic",
+      "kind": "concern",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "The guard now lets a write outside the worktree through when the export button saves.",
+        "evidence": ""
+      },
+      "want": {
+        "verdict": "REVISE",
+        "demoted": null
+      }
+    },
+    {
+      "name": "a quoted suite count with failures stays REVISE",
+      "source": "synthetic",
+      "kind": "evidence",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "The progress bar test fails after the change.",
+        "evidence": "node tests/core/glade-reef.mjs: 38 passed, 3 failed"
+      },
+      "want": {
+        "verdict": "REVISE",
+        "demoted": null
+      }
+    },
+    {
+      "name": "a nonzero exit stays REVISE",
+      "source": "synthetic",
+      "kind": "evidence",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "The dashboard build does not finish.",
+        "evidence": "npm run build exited with code 1"
+      },
+      "want": {
+        "verdict": "REVISE",
+        "demoted": null
+      }
+    },
+    {
+      "name": "an error name in the output stays REVISE",
+      "source": "synthetic",
+      "kind": "evidence",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "Opening the status badge throws.",
+        "evidence": "TypeError: cannot read the status badge count"
+      },
+      "want": {
+        "verdict": "REVISE",
+        "demoted": null
+      }
+    },
+    {
+      "name": "an acceptance line not about the report stays REVISE",
+      "source": "synthetic",
+      "kind": "evidence",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "The settings page shows two lines when the list is empty.",
+        "evidence": "line 3"
+      },
+      "want": {
+        "verdict": "REVISE",
+        "demoted": null
+      }
+    },
+    {
+      "name": "criterion 1 named as unmet stays REVISE",
+      "source": "synthetic",
+      "kind": "evidence",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "Criterion 1 is not met: the progress bar forgets its value after a reload.",
+        "evidence": "line 1"
+      },
+      "want": {
+        "verdict": "REVISE",
+        "demoted": null
+      }
+    },
+    {
+      "name": "a report over its line cap becomes PASS",
+      "source": "synthetic",
+      "kind": "format-only",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "The final report runs 3 lines past its line cap.",
+        "evidence": ""
+      },
+      "want": {
+        "verdict": "PASS",
+        "demoted": "format-only"
+      }
+    },
+    {
+      "name": "a report wording point citing the report line becomes PASS",
+      "source": "synthetic",
+      "kind": "format-only",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "The report should name the branch on its first line.",
+        "evidence": "line 5"
+      },
+      "want": {
+        "verdict": "PASS",
+        "demoted": "format-only"
+      }
+    },
+    {
+      "name": "numbered points all about the report become PASS",
+      "source": "synthetic",
+      "kind": "format-only",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "1. The report wording is hard to follow. 2. The report layout puts the head commit last.",
+        "evidence": ""
+      },
+      "want": {
+        "verdict": "PASS",
+        "demoted": "format-only"
+      }
+    },
+    {
+      "name": "a wish with no evidence becomes PASS",
+      "source": "synthetic",
+      "kind": "no evidence",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "The export button copy could be clearer.",
+        "evidence": ""
+      },
+      "want": {
+        "verdict": "PASS",
+        "demoted": "no evidence"
+      }
+    },
+    {
+      "name": "a line number past the acceptance list becomes PASS",
+      "source": "synthetic",
+      "kind": "no evidence",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "The settings page looks plain.",
+        "evidence": "line 12"
+      },
+      "want": {
+        "verdict": "PASS",
+        "demoted": "no evidence"
+      }
+    },
+    {
+      "name": "a line of a named file is no acceptance line",
+      "source": "synthetic",
+      "kind": "no evidence",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "The status badge could use a shorter label.",
+        "evidence": "src/pebble/lumen-kelp.mjs line 15"
+      },
+      "want": {
+        "verdict": "PASS",
+        "demoted": "no evidence"
+      }
+    },
+    {
+      "name": "a part with no acceptance list has no line to cite",
+      "source": "synthetic",
+      "kind": "no evidence",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "The progress bar could keep its value longer.",
+        "evidence": "line 1"
+      },
+      "want": {
+        "verdict": "PASS",
+        "demoted": "no evidence"
+      },
+      "acceptance": null
+    },
+    {
+      "name": "a report point citing a line not about the report stays REVISE",
+      "source": "synthetic",
+      "kind": "evidence",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "The report is hard to follow.",
+        "evidence": "line 2"
+      },
+      "want": {
+        "verdict": "REVISE",
+        "demoted": null
+      }
+    },
+    {
+      "name": "evidence given as a list is joined and stays REVISE",
+      "source": "synthetic",
+      "kind": "evidence",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "The status badge test fails.",
+        "evidence": [
+          "line 2",
+          "node tests/core/glade-reef.mjs: 38 passed, 3 failed"
+        ]
+      },
+      "want": {
+        "verdict": "REVISE",
+        "demoted": null
+      },
+      "evidenceOut": "line 2; node tests/core/glade-reef.mjs: 38 passed, 3 failed"
+    },
+    {
+      "name": "a report point under its own acceptance list becomes PASS",
+      "source": "synthetic",
+      "kind": "format-only",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "The report wording is hard to follow.",
+        "evidence": "line 2"
+      },
+      "want": {
+        "verdict": "PASS",
+        "demoted": "format-only"
+      },
+      "acceptance": [
+        "The export button saves on every change.",
+        "The report says what changed in at most 6 lines."
+      ]
+    },
+    {
+      "name": "a missing report line becomes PASS",
+      "source": "synthetic",
+      "kind": "format-only",
+      "v": {
+        "verdict": "REVISE",
+        "notes": "The final report leaves out the line that names the head commit.",
+        "evidence": ""
+      },
+      "want": {
+        "verdict": "PASS",
+        "demoted": "format-only"
+      }
+    }
+  ]
+}

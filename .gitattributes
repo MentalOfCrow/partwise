@@ -1,0 +1,27 @@
+# Line endings: git stores text with LF and each checkout picks its own. Scripts keep the ending their shell needs.
+* text=auto
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.svg text
+
+# Binaries: never converted, never diffed as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.mp3 binary
+*.mp4 binary
+*.wav binary
+*.zip binary
+*.gz binary
+*.pdf binary
+*.exe binary
+*.dll binary

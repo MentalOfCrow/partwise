@@ -1,0 +1,37 @@
+name: Feature request
+description: Got an idea that would make Partwise better? Pitch it.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Lead with the problem, then the fix. A real problem with a rough fix beats a shiny fix looking for a problem.
+
+        Same house rules as everywhere else here: no tokens, keys, email addresses, real paths or hostnames in anything you paste.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What is slow, annoying or missing? When do you hit it?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: The proposal
+      description: What you want Partwise to do about it. Rough is fine.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other fixes you tried or thought about, and why they fall short.
+  - type: checkboxes
+    id: stays-local
+    attributes:
+      label: Stays local
+      description: Partwise runs on your machine. No telemetry, and no remote calls besides the optional notify hook a user sets up.
+      options:
+        - label: This idea adds no telemetry, no new remote call and no paid service.
+          required: true

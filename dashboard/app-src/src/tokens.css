@@ -1,0 +1,171 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 nimbarkparam */
+/* HQ tokens, house style. Dark is the default, light via [data-theme="light"].
+   Text ratios are WCAG 2 contrast against every surface the token sits on: --bg, --bg2, --card, --card2,
+   and for status colours also their own tint over --card and --bg. */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  /* surfaces */
+  --bg: #000000; /* app background */
+  --bg2: #0A0B0D; /* strips, sidebars, inputs, tab bar */
+  --card: #141519; /* cards */
+  --card2: #1D1F24; /* selected, hover, active nav */
+  --line: #24262B; /* hairlines */
+  --line2: #363940; /* borders, inputs, ghost buttons */
+  /* text */
+  --text: #E7E9EA; /* 13.5:1 min over 4 surfaces, lowest on --card2, AA pass */
+  --text2: #A4AAB4; /* 7.0:1 min over 4 surfaces, lowest on --card2, AA pass */
+  --text3: #868C96; /* labels, meta, times. 4.8:1 min over 4 surfaces, lowest on --card2, AA pass */
+  /* status, each paired with a glyph and a word */
+  --ok: #4ADE80; /* working, pass. 8.3:1 min over 6 surfaces, lowest on --okbg on --card, AA pass */
+  --okfill: #4ADE80; /* segment and dot fill */
+  --okbg: rgba(74,222,128,.12); /* tint behind ok text */
+  --warn: #F5B342; /* needs you, and nothing else. 8.2:1 min over 6 surfaces, lowest on --warnbg on --card, AA pass */
+  --warnfill: #F5B342; /* badge and segment fill, with --onwarn text */
+  --warnbg: rgba(245,179,66,.10); /* needs-you tint */
+  --warnbd: rgba(245,179,66,.50); /* needs-you border */
+  --onwarn: #1A1306; /* 10.0:1 on --warnfill, AA pass */
+  --onbad: #1A0708; /* 6.4:1 on --bad, AA pass */
+  --bad: #FF5B6A; /* problems, failed, kill switch. 5.3:1 min over 6 surfaces, lowest on --badbg on --card, AA pass */
+  --badbg: rgba(255,91,106,.10); /* tint behind bad text */
+  --badbd: rgba(255,91,106,.45); /* problem border */
+  --you: #3AA8F5; /* with you, links, focus ring. 6.0:1 min over 6 surfaces, lowest on --youbg on --card, AA pass */
+  --youbg: rgba(28,156,240,.12); /* tint behind you text */
+  --youbd: rgba(28,156,240,.50); /* with-you border */
+  /* limits use brightness, not hue */
+  --bar: #8A9099; /* limit fill under 80% */
+  --hi: #E7E9EA; /* limit fill 80% and over, hatched at 100% */
+  --track: #23262B; /* limit and toggle track */
+  --night: rgba(28,156,240,.06); /* night window tint */
+  /* inverse controls */
+  --btn: #E7E9EA; /* solid inverse button, toast */
+  --onbtn: #000000; /* 17.2:1 on --btn, AA pass */
+  /* elevation */
+  --shadow: 0 24px 64px -12px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.05); /* floating things only */
+  --scrim: rgba(0,0,0,.62); /* behind sheets */
+  /* added for the house style */
+  --grid: rgba(255,255,255,.035); /* backdrop grid line (new) */
+  --sheen: rgba(255,255,255,.10); /* shine sweep and loading band (new) */
+}
+[data-theme="light"] {
+  color-scheme: light;
+  /* surfaces */
+  --bg: #E9ECF1; /* app background */
+  --bg2: #F6F7F9; /* strips, sidebars, inputs, tab bar */
+  --card: #FFFFFF; /* cards */
+  --card2: #EEF1F5; /* selected, hover, active nav */
+  --line: #D5DAE2; /* hairlines */
+  --line2: #C2C8D2; /* borders, inputs, ghost buttons */
+  /* text */
+  --text: #12141A; /* 15.5:1 min over 4 surfaces, lowest on --bg, AA pass */
+  --text2: #4F5564; /* 6.2:1 min over 4 surfaces, lowest on --bg, AA pass */
+  --text3: #5F6676; /* labels, meta, times. 4.8:1 min over 4 surfaces, lowest on --bg, AA pass */
+  /* status, each paired with a glyph and a word */
+  --ok: #03694A; /* working, pass. 5.0:1 min over 6 surfaces, lowest on --okbg on --bg, AA pass */
+  --okfill: #14A06A; /* segment and dot fill */
+  --okbg: rgba(20,160,106,.12); /* tint behind ok text */
+  --warn: #8A4E00; /* needs you, and nothing else. 5.1:1 min over 6 surfaces, lowest on --warnbg on --bg, AA pass */
+  --warnfill: #F5A524; /* badge and segment fill, with --onwarn text */
+  --warnbg: rgba(245,165,36,.14); /* needs-you tint */
+  --warnbd: rgba(138,78,0,.42); /* needs-you border */
+  --onwarn: #1B1406; /* 8.9:1 on --warnfill, AA pass */
+  --onbad: #FFFFFF; /* 6.5:1 on --bad, AA pass */
+  --bad: #B42318; /* problems, failed, kill switch. 4.9:1 min over 6 surfaces, lowest on --badbg on --bg, AA pass */
+  --badbg: rgba(180,35,24,.07); /* tint behind bad text */
+  --badbd: rgba(180,35,24,.36); /* problem border */
+  --you: #0A5CAF; /* with you, links, focus ring. 4.9:1 min over 6 surfaces, lowest on --youbg on --bg, AA pass */
+  --youbg: rgba(10,92,175,.08); /* tint behind you text */
+  --youbd: rgba(10,92,175,.38); /* with-you border */
+  /* limits use brightness, not hue */
+  --bar: #7A818D; /* limit fill under 80% */
+  --hi: #12141A; /* limit fill 80% and over, hatched at 100% */
+  --track: #E3E6EB; /* limit and toggle track */
+  --night: rgba(10,92,175,.05); /* night window tint */
+  /* inverse controls */
+  --btn: #12141A; /* solid inverse button, toast */
+  --onbtn: #FFFFFF; /* 18.4:1 on --btn, AA pass */
+  /* elevation */
+  --shadow: 0 30px 80px rgba(18,20,26,.10), 0 8px 24px rgba(18,20,26,.06); /* floating things only */
+  --scrim: rgba(18,20,26,.32); /* behind sheets */
+  /* added for the house style */
+  --grid: rgba(18,20,26,.06); /* backdrop grid line (new) */
+  --sheen: rgba(21,23,29,.07); /* shine sweep and loading band (new) */
+}
+:root {
+  /* type: house families first, then system fallbacks. No font files are fetched. */
+  --font-sans: 'Inter', 'Geist', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Geist Mono', 'Cascadia Mono', Consolas, ui-monospace, 'SF Mono', Menlo, monospace;
+  --type-label: 500 10.5px/1.2 var(--font-mono);  /* uppercase, letter-spacing .12em */
+  --type-meta: 400 11.5px/1.35 var(--font-mono);
+  --type-small: 400 12.5px/1.4 var(--font-sans);
+  --type-body: 400 13.5px/1.45 var(--font-sans);
+  --type-strong: 600 13.5px/1.35 var(--font-sans);
+  --type-title: 700 17px/1.2 var(--font-sans);   /* letter-spacing -.01em */
+  --type-h2: 700 24px/1.1 var(--font-sans);      /* letter-spacing -.025em */
+  --type-h1: 700 30px/1.05 var(--font-sans);     /* letter-spacing -.03em, text-wrap balance */
+  --type-numeral: 600 30px/1 var(--font-mono);   /* letter-spacing -.03em, tabular-nums */
+  /* spacing, 2 px base (the 4 px grid plus the 6, 10, 14 half steps) */
+  --space-1: 2px; --space-2: 4px; --space-3: 6px; --space-4: 8px; --space-5: 10px; --space-6: 12px;
+  --space-7: 14px; --space-8: 16px; --space-9: 20px; --space-10: 24px; --space-11: 28px; --space-12: 32px; --space-13: 40px;
+  /* spacing roles (polish kit): page rhythm named by job, each a step of the scale above. In Tailwind as
+     gap-inline, gap-stack, gap-group, mt-section, px-page and lg:px-page-lg (index.css @theme) */
+  --space-inline: var(--space-4);    /* 8 px: icon to word, control to control on one line */
+  --space-stack: var(--space-6);     /* 12 px: lines and blocks inside one card */
+  --space-group: var(--space-8);     /* 16 px: cards in one list or grid */
+  --space-section: var(--space-12);  /* 32 px: one section to the next */
+  --space-page: var(--space-8);      /* 16 px: page padding on phones */
+  --space-page-lg: var(--space-10);  /* 24 px: page padding from 1024 px */
+  /* type ramp (polish kit): font size with its line height, 2xs to 2xl, on the same steps as the --type-*
+     shorthands above (md is the 15 px section title and long-copy size the pages already use). In Tailwind as
+     text-ramp-2xs to text-ramp-2xl, which set both (index.css @theme). Tailwind's own text-xs to text-2xl stay as
+     they are, so no page changes size. */
+  --fs-2xs: 10.5px; --lh-2xs: 1.2;   /* label */
+  --fs-xs: 11.5px;  --lh-xs: 1.35;   /* meta, times */
+  --fs-sm: 12.5px;  --lh-sm: 1.4;    /* small */
+  --fs-base: 13.5px; --lh-base: 1.45; /* body */
+  --fs-md: 15px;    --lh-md: 1.4;    /* section title, an empty state's title, long copy */
+  --fs-lg: 17px;    --lh-lg: 1.2;    /* card title */
+  --fs-xl: 24px;    --lh-xl: 1.1;    /* h2 */
+  --fs-2xl: 30px;   --lh-2xl: 1.05;  /* h1 */
+  /* lone section (polish kit, the layout rule): reading widths of a section that stands alone on its page */
+  --lone-max: 640px;                 /* an empty state, a short form, one card of copy */
+  --lone-max-wide: 960px;            /* one wide card or table */
+  /* radii */
+  --radius-seg: 3px;      /* part segments */
+  --radius-kbd: 4px;
+  --radius-btn-s: 8px;    /* 28 to 32 px buttons, hit area still 44 px */
+  --radius-btn: 10px;     /* 36 to 52 px buttons, chips */
+  --radius-card: 12px;
+  --radius-panel: 16px;   /* strip, mode cards, console box */
+  --radius-sheet: 20px;   /* desktop dialog, phone sheet uses 22px top corners */
+  --radius-pill: 999px;
+  /* sizes */
+  --hit-min: 44px;        /* every target, phone and desktop */
+  --bar-h: 6px;           /* limit bar on cards, 8px on seat detail */
+  --seg-w: 26px; --seg-h: 8px;
+  /* motion: only to explain change */
+  --ease-out: cubic-bezier(.16,1,.3,1);
+  --ease-in-out: cubic-bezier(.4,0,.2,1);
+  --dur-press: 140ms;     /* hover and press, press scales to .97 */
+  --dur-state: 200ms;     /* toggles, pill swaps */
+  --dur-part: 420ms;      /* a part finishing: segment fills, then the row settles */
+  --dur-refill: 1200ms;   /* a limit refilling: bar drains to the new value */
+  --dur-hold: 1500ms;     /* kill switch hold, linear */
+  --dur-toast: 6000ms;    /* toast with undo */
+  --dur-shine: 780ms;     /* one diagonal shine per hover */
+  --dur-leave: 240ms;     /* a row leaving a list: fade, then height collapse */
+  /* shell sizes */
+  --topbar-h: 48px;       /* phone top bar */
+  --topbar-h-lg: 56px;    /* desktop top bar */
+  --tabbar-h: 56px;       /* phone tab bar, plus env(safe-area-inset-bottom) */
+  --sidebar-w: 288px;     /* Tasks sidebar */
+  --rail-w: 336px;        /* Tasks right rail */
+  /* layers */
+  --z-bar: 30;            /* top bar, tab bar, banner slot */
+  --z-sheet: 50;          /* pop-ups and their scrim */
+  --z-toast: 60;          /* toast, above sheets */
+  --stale: .55;           /* opacity of content older than its freshness limit */
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-press: 0ms; --dur-state: 0ms; --dur-part: 0ms; --dur-refill: 0ms; --dur-shine: 0ms; --dur-leave: 0ms; }
+}

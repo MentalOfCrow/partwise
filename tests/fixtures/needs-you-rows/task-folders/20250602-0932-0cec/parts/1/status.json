@@ -1,0 +1,19 @@
+{
+  "n": 1,
+  "title": "Page size for the search box",
+  "owner": "worker-2",
+  "kind": "code",
+  "status": "needs_input",
+  "round": 1,
+  "maxRounds": 2,
+  "attempts": [],
+  "needsInput": {
+    "question": "Which default page size should the search box use: 50 or 100 rows?",
+    "asked": "2025-06-02T10:10:00.000Z",
+    "seat": "worker-2",
+    "options": [
+      "50 rows",
+      "100 rows"
+    ]
+  }
+}

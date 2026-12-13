@@ -1,0 +1,31 @@
+{
+  "_note": "Made-up UI text for swapText. keep: substrings that must come through unchanged. Every name is invented; {winhome}, {posixhome}, {drive}, {scheme} and {ip} are filled in by the test at run time.",
+  "lines": [
+    { "text": "quillpine-zephra finished 3 parts in 185 min, verdict PASS", "keep": ["3 parts", "185 min", "PASS"] },
+    { "text": "Marrowfen spent $42.50 and EUR 19 (€7.25/month after), 9% left, as of 2026-01-07T19:03:39Z", "keep": ["$42.50", "EUR 19", "€7.25/month", "9%", "2026-01-07T19:03:39Z"] },
+    { "text": "Open {winhome}\\Work Bench\\Quill Studio\\src\\main.rs or {posixhome}/marrowfen/repo/README.md", "keep": ["Open", " or "] },
+    { "text": "Ask Tobias Wrenfield (tobias.wren@example.com) about Lumenwick at {scheme}quillpine.example/notes?ref=twrenfield", "keep": ["Ask", "about"] },
+    { "text": "zephra and kolbe run Driftcalc on relay.marrowfen.example:8443 and {ip}", "keep": [":8443", " and "] },
+    { "text": "QUILLPINE-ZEPHRA's run took 3m 20s; verdict REVISE, status needs_input", "keep": ["3m 20s", "REVISE", "needs_input"] },
+    { "text": "twrenfield signed in as desk.marrow@example.org (Tobias Wrenfield)", "keep": ["signed in as"] },
+    { "text": "Paperheron and Tidewell   Notes ship from {drive}\\scratch\\lumenwick-cache and {drive}\\Builds\\Night Owl\\out.log", "keep": ["ship from"] },
+    { "text": "builds.lumen@example.net mailed desk.marrow@example.org at 18:44 UTC, 12 Nov", "keep": ["18:44 UTC", "12 Nov"] },
+    { "text": "Org Quillpine and org Marrowfen: 6 workers, 2 idle, $12.50 left of $40", "keep": ["6 workers", "2 idle", "$12.50", "$40"] },
+    { "text": "Wrenfield's notes live on tidewell-box.mesh0f3c.example and at ~/marrowfen/notes", "keep": ["notes live on"] },
+    { "text": "Open quillpine-zephra.md, notes\\marrowfen-kolbe.md and Lumenwick-Wrenfield.txt", "keep": ["Open", ".md, notes\\", ".txt"] },
+    { "text": "zephra.md, wrenfield.v2, notes-marrowfen-vesperine.log and orchardine-portal.json took 3m 20s", "keep": [".md, ", ".v2, ", ".log and ", ".json took 3m 20s"] }
+  ],
+  "fileNames": ["{w}.md", "notes\\{w}.md", "{w}-notes.txt", "notes-{w}.log", "{w}.v2", "({w}).", "{w}.example", "see {w}.Next"],
+  "exact": [
+    { "text": "quillpine-zephra finished 3 parts in 185 min, verdict PASS", "want": "Run slot 1 finished 3 parts in 185 min, verdict PASS" },
+    { "text": "twrenfield signed in as desk.marrow@example.org (Tobias Wrenfield)", "want": "Owner signed in as email hidden (Owner)" },
+    { "text": "Ask Tobias Wrenfield (tobias.wren@example.com) about Lumenwick", "want": "Ask Owner (email hidden) about Project A" },
+    { "text": "Marrowfen-kolbe and Quillpine run on quillpine.example", "want": "Run slot 7 and Org A run on host-1" },
+    { "text": "quillpine-zephra.md", "want": "Run slot 1.md" },
+    { "text": "notes\\marrowfen-kolbe.md", "want": "notes\\Run slot 7.md" },
+    { "text": "Lumenwick-Wrenfield.txt", "want": "Project A-Owner.txt" },
+    { "text": "wrenfield.v2 and zephra.md", "want": "Owner.v2 and Role A.md" },
+    { "text": "notes-marrowfen-vesperine.log", "want": "notes-Run slot 10.log" }
+  ],
+  "unchanged": ["185 min", "3m 20s", "$42.50", "EUR 19", "€19", "€7.25/month", "£7.25", "9%", "PASS", "REVISE", "FAIL", "needs_input", "2026-01-07", "2026-01-07T19:03:39.859Z", "Sat 21:30 UTC", "Mon 5 Jan 14:19", "12 Nov, 2 days left", "streamer.js", "README.md", "v2.4.1", "e.g. 3.5x faster", "type /help to see commands", "kolbeish zephrany"]
+}

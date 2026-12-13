@@ -1,0 +1,421 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 nimbarkparam */
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* house style A tokens as Tailwind colours */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-card: var(--card);
+  --color-card2: var(--card2);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --color-text: var(--text);
+  --color-text2: var(--text2);
+  --color-text3: var(--text3);
+  --color-ok: var(--ok);
+  --color-okfill: var(--okfill);
+  --color-okbg: var(--okbg);
+  --color-warn: var(--warn);
+  --color-warnfill: var(--warnfill);
+  --color-warnbg: var(--warnbg);
+  --color-warnbd: var(--warnbd);
+  --color-bad: var(--bad);
+  --color-badbg: var(--badbg);
+  --color-you: var(--you);
+  --color-youbg: var(--youbg);
+  --color-bar: var(--bar);
+  --color-hi: var(--hi);
+  --color-track: var(--track);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  /* polish kit: spacing roles (gap-stack, mt-section, px-page ...), new names only, so p-1 to p-96 keep
+     Tailwind's 4 px steps */
+  --spacing-inline: var(--space-inline);
+  --spacing-stack: var(--space-stack);
+  --spacing-group: var(--space-group);
+  --spacing-section: var(--space-section);
+  --spacing-page: var(--space-page);
+  --spacing-page-lg: var(--space-page-lg);
+  /* type ramp: text-ramp-2xs to text-ramp-2xl set the size and its line height; text-xs to text-2xl are untouched */
+  --text-ramp-2xs: var(--fs-2xs);
+  --text-ramp-2xs--line-height: var(--lh-2xs);
+  --text-ramp-xs: var(--fs-xs);
+  --text-ramp-xs--line-height: var(--lh-xs);
+  --text-ramp-sm: var(--fs-sm);
+  --text-ramp-sm--line-height: var(--lh-sm);
+  --text-ramp-base: var(--fs-base);
+  --text-ramp-base--line-height: var(--lh-base);
+  --text-ramp-md: var(--fs-md);
+  --text-ramp-md--line-height: var(--lh-md);
+  --text-ramp-lg: var(--fs-lg);
+  --text-ramp-lg--line-height: var(--lh-lg);
+  --text-ramp-xl: var(--fs-xl);
+  --text-ramp-xl--line-height: var(--lh-xl);
+  --text-ramp-2xl: var(--fs-2xl);
+  --text-ramp-2xl--line-height: var(--lh-2xl);
+  /* lone section widths as max-w-lone and max-w-lone-wide */
+  --container-lone: var(--lone-max);
+  --container-lone-wide: var(--lone-max-wide);
+}
+
+html, body, #root { height: 100%; }
+/* Phones: nothing inside the app may widen the page. A positioned, clipped root keeps stray absolute
+   children (e.g. a screen-reader label inside a wide scrolling table) from stretching the document,
+   which made phones zoom out with blank space on the right. clip, not hidden: no scroll box, so the
+   sticky top bar keeps working. */
+#root { position: relative; overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* skeleton shimmer, only on the very first load (later reloads paint from the cache) */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--card2);
+  border-radius: 6px;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--sheen), transparent);
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+@keyframes shimmer { to { transform: translateX(100%); } }
+
+/* gentle entrance for cards and rows */
+.rise { animation: rise .32s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* sheet slide-in from the right */
+.sheet-in { animation: sheetIn .26s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes sheetIn { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+/* centred pop-up: scale and fade only (the translate property centres it) */
+.modal-in { animation: modalIn .22s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes modalIn { from { transform: scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.fade-in { animation: fadeIn .2s ease both; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* a full week bar is hatched, as in house style A */
+.hatched { background: repeating-linear-gradient(135deg, var(--hi) 0 3px, transparent 3px 6px); }
+
+/* the working dot breathes */
+.pulse-dot { animation: pulse 2.2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 var(--okbg); } 50% { box-shadow: 0 0 0 5px var(--okbg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .sheet-in, .modal-in, .fade-in, .pulse-dot, .skeleton::after { animation: none !important; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ---------- buttons and chips (tinted glass, shine sweep, lift, press) ---------- */
+.hq-btn {
+  --tone: var(--text2);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in oklch, var(--tone) 42%, transparent);
+  background: color-mix(in oklch, var(--tone) 8%, transparent);
+  color: var(--tone);
+  font: 600 13.5px/1 var(--font-sans);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 6px 20px -10px color-mix(in oklch, var(--tone) 35%, transparent);
+  transition: transform 140ms cubic-bezier(.16, 1, .3, 1), box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+.hq-btn > * { position: relative; z-index: 1; }
+.hq-btn svg { width: 15px; height: 15px; }
+.hq-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform: translateX(-130%);
+  background: linear-gradient(115deg, transparent 35%, color-mix(in oklch, var(--tone) 38%, transparent) 50%, transparent 65%);
+}
+/* data-look (Button look="hover" | "press" | "focus"): the kit gallery holds a face still; same styles as the real state */
+.hq-btn:hover, .hq-btn[data-look="hover"] {
+  transform: translateY(-1px);
+  background: color-mix(in oklch, var(--tone) 14%, transparent);
+  border-color: color-mix(in oklch, var(--tone) 75%, transparent);
+  box-shadow: 0 0 20px 0 color-mix(in oklch, var(--tone) 22%, transparent), 0 10px 26px -12px color-mix(in oklch, var(--tone) 45%, transparent);
+}
+.hq-btn:hover::before, .hq-btn[data-look="hover"]::before { animation: hq-shine 780ms cubic-bezier(.4, 0, .2, 1); }
+.hq-btn:active, .hq-btn[data-look="press"] { transform: scale(.97); background: color-mix(in oklch, var(--tone) 20%, transparent); transition-duration: 60ms; }
+.hq-btn:focus-visible, .hq-btn[data-look="focus"] { outline: 2px solid var(--you); outline-offset: 2px; }
+.hq-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+.hq-btn:disabled::before { animation: none; }
+.hq-btn--sm { height: 30px; padding: 0 11px; border-radius: 10px; font-size: 12.5px; gap: 6px; }
+.hq-btn--sm svg { width: 13px; height: 13px; }
+.hq-btn--neutral { --tone: var(--text); border-color: var(--line2); background: color-mix(in oklch, var(--text) 3%, transparent); box-shadow: none; }
+.hq-btn--ok { --tone: var(--ok); }
+.hq-btn--warn { --tone: var(--warn); }
+.hq-btn--bad { --tone: var(--bad); }
+.hq-btn--you { --tone: var(--you); }
+@keyframes hq-shine { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+/* touch screens: thumb-sized buttons (desktop keeps 38 and 30 px). The button clips its shine with
+   overflow: hidden, so it grows instead of getting a pseudo-element hit area: both sizes are --hit-min (44 px)
+   tall, and sm at least that wide. */
+@media (pointer: coarse) {
+  .hq-btn { height: var(--hit-min); }
+  .hq-btn--sm { height: var(--hit-min); min-width: var(--hit-min); padding: 0 14px; }
+}
+/* a button whose label may be long (answer options): wraps inside its card, read from the start.
+   After the coarse rule on purpose, so it keeps height auto there too. */
+.hq-btn--wrap { height: auto; min-height: 40px; padding-block: 8px; white-space: normal; text-align: left; justify-content: flex-start; line-height: 1.3; max-width: 100%; overflow-wrap: anywhere; }
+/* with a mouse a small wrapping button keeps the 30 px look of .hq-btn--sm */
+@media (pointer: fine) { .hq-btn--sm.hq-btn--wrap { min-height: 30px; padding-block: 6px; } }
+
+.hq-chip {
+  --tone: var(--text3);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklch, var(--tone) 30%, transparent);
+  background: color-mix(in oklch, var(--tone) 9%, transparent);
+  color: color-mix(in oklch, var(--tone) 85%, var(--text));
+  font: 500 12px/1 var(--font-sans);
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.hq-chip:hover { background: color-mix(in oklch, var(--tone) 15%, transparent); border-color: color-mix(in oklch, var(--tone) 50%, transparent); }
+.hq-chip__dot { width: 6px; height: 6px; border-radius: 999px; background: var(--tone); }
+.hq-chip--neutral { --tone: var(--text3); }
+.hq-chip--ok { --tone: var(--ok); }
+.hq-chip--warn { --tone: var(--warn); }
+.hq-chip--bad { --tone: var(--bad); }
+.hq-chip--you { --tone: var(--you); }
+/* a chip that is a link or a button gets a 40 px tap area on touch screens; it still looks 24 px tall.
+   Status chips (plain spans) stay as they are. */
+@media (pointer: coarse) {
+  a.hq-chip, button.hq-chip { position: relative; }
+  a.hq-chip::after, button.hq-chip::after { content: ""; position: absolute; inset: -8px -2px; }
+}
+
+/* phones: text fields at 16 px so iOS Safari never zooms in on focus. Unlayered, so it beats the
+   text-[13px] style utilities; from 640 px up the utilities apply again. */
+@media (max-width: 639.98px) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="file"], [type="image"]),
+  textarea, select { font-size: 16px; }
+}
+
+/* glass cards that lift a little on hover */
+.glass {
+  background: color-mix(in oklch, var(--card) 80%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.lift { transition: transform 200ms cubic-bezier(.16, 1, .3, 1), border-color 200ms ease, box-shadow 200ms ease; }
+/* data-look="hover" (Card look="hover"): the kit gallery holds the lift still */
+.lift:hover, .lift[data-look="hover"] {
+  transform: translateY(-2px);
+  border-color: var(--line2);
+  box-shadow: 0 14px 34px -14px rgb(0 0 0 / .55), 0 0 0 1px color-mix(in oklch, var(--text) 4%, transparent);
+}
+/* a faint glow behind the page top, nothing louder */
+.page-glow {
+  background:
+    radial-gradient(900px 320px at 18% -80px, color-mix(in oklch, var(--ok) 7%, transparent), transparent 70%),
+    radial-gradient(700px 300px at 85% -120px, color-mix(in oklch, var(--you) 6%, transparent), transparent 70%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hq-btn, .lift { transition: none; }
+  .hq-btn:hover::before, .hq-btn[data-look="hover"]::before { animation: none; }
+  .lift:hover, .lift[data-look="hover"], .hq-btn:hover, .hq-btn[data-look="hover"] { transform: none; }
+}
+
+/* the part at work: stripes that drift, in the task's colour */
+.lane-run { background-image: repeating-linear-gradient(115deg, rgb(255 255 255 / .28) 0 4px, transparent 4px 9px); background-size: 18px 100%; animation: lane 1.1s linear infinite; }
+@keyframes lane { to { background-position: 18px 0; } }
+@media (prefers-reduced-motion: reduce) { .lane-run { animation: none; } }
+
+/* ---------- design kit core: tokens only, light and dark, all motion off under reduced motion ---------- */
+
+/* Button busy and done. The faces (rest, busy, done) share one grid cell, so the button keeps the width of its widest
+   face and the row never jumps. Busy and done keep the tone (not the 40% disabled look); the button ignores taps. */
+.hq-btn__stack { display: inline-grid; justify-items: center; gap: inherit; }
+.hq-btn__face { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: inherit; }
+.hq-btn__face[data-off] { visibility: hidden; }
+.hq-btn--busy { cursor: progress; }
+.hq-btn--done { cursor: default; }
+.hq-btn--busy:hover, .hq-btn--done:hover, .hq-btn--busy:active, .hq-btn--done:active { transform: none; }
+.hq-btn--busy:hover::before, .hq-btn--done:hover::before { animation: none; }
+.kit-spin { animation: kit-spin 900ms linear infinite; }
+@keyframes kit-spin { to { transform: rotate(360deg); } }
+
+/* Card: anatomy, states, equal heights */
+.kit-card { display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-8); position: relative; }
+@media (min-width: 1024px) { .kit-card { padding: var(--space-9); } }
+.kit-card__head { display: flex; align-items: baseline; gap: var(--space-6); min-width: 0; }
+.kit-card__title { font: var(--type-strong); color: var(--text); min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kit-card__meta { font: var(--type-meta); color: var(--text3); font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
+.kit-card__body { flex: 1; min-height: 0; min-width: 0; }
+.kit-card__foot { margin-top: auto; }
+.glass.is-selected { background: color-mix(in oklch, var(--card2) 85%, transparent); border-color: var(--line2); }
+.glass.is-needs { border-color: var(--warnbd); background: linear-gradient(var(--warnbg), var(--warnbg)), color-mix(in oklch, var(--card) 80%, transparent); }
+.glass.is-problem { border-color: var(--badbd); }
+.is-stale { opacity: var(--stale); }
+/* Refreshing: a refresh in flight over cached content, a 2 px --you hairline along the straight part of the top edge */
+.kit-refreshing { position: relative; }
+.kit-refreshing::before { content: ""; position: absolute; inset: 0 18px auto; height: 2px; border-radius: var(--radius-pill); background: var(--you); pointer-events: none; }
+/* aligned cards: every row of a card grid is as tall as its tallest card */
+.kit-grid-eq { display: grid; grid-auto-rows: 1fr; gap: var(--space-6); }
+/* a fixed row slot: one line, a --text3 placeholder when the value is missing, never collapses */
+.kit-slot { min-height: 1lh; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kit-slot--empty { color: var(--text3); }
+
+/* Sheet: opens with .modal-in, closes at once (no exit animation, so Radix unmounts it the same frame) */
+.kit-scrim, .kit-sheet { z-index: var(--z-sheet); }
+.kit-scrim[data-state="closed"], .kit-sheet[data-state="closed"] { animation: none !important; }
+/* the close X: a 40 px target with a mouse (it looks like the old 32 px one), --hit-min (44 px) on touch; the
+   negative margin keeps the icon where it was */
+.kit-sheet__close { width: 40px; height: 40px; margin: -4px; }
+@media (pointer: coarse) { .kit-sheet__close { width: var(--hit-min); height: var(--hit-min); margin: -6px; } }
+
+/* Leaving row: put .kit-leave on the row's wrapper (its one child is the row). The row fades to 0, then the
+   wrapper's height, padding, margins and border close to 0 over --dur-leave, so no gap is left. Drop the wrapper on
+   animationend (it still fires at 0 ms). Lists that use this keep their spacing inside rows, not in a flex gap. */
+.kit-leave { display: grid; grid-template-rows: 1fr; overflow: hidden; pointer-events: none; animation: kit-leave var(--dur-leave) var(--ease-in-out) forwards; }
+.kit-leave > * { min-height: 0; overflow: hidden; }
+@keyframes kit-leave {
+  0% { opacity: 1; grid-template-rows: 1fr; }
+  50% { opacity: 0; grid-template-rows: 1fr; }
+  100% { opacity: 0; grid-template-rows: 0fr; padding-block: 0; margin-block: 0; border-block-width: 0; }
+}
+
+/* Status glyph */
+.kit-glyph { display: inline-flex; align-items: center; gap: var(--space-3); vertical-align: middle; }
+.kit-glyph__shape { display: block; flex-shrink: 0; overflow: visible; }
+
+/* Count badge */
+.kit-badge {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  height: 18px; min-width: 18px; padding: 0 5px; border-radius: 6px;
+  font: 600 11px/1 var(--font-mono); font-variant-numeric: tabular-nums;
+  background: var(--card2); color: var(--text2);
+}
+.kit-badge--needs { background: var(--warnfill); color: var(--onwarn); }
+.kit-badge--unread { background: var(--youbg); color: var(--you); }
+
+/* Banner: a 40 px strip under the top bar (on touch it grows around its --hit-min action), the tone's tint over
+   --bg2, slides in over 200 ms */
+.kit-banner {
+  --tint: transparent; --edge: var(--line2);
+  display: flex; align-items: center; gap: var(--space-6); box-sizing: border-box;
+  height: 40px; width: 100%; padding: 0 var(--space-8);
+  background: linear-gradient(var(--tint), var(--tint)), var(--bg2);
+  border-bottom: 1px solid var(--edge);
+  color: var(--text); font: var(--type-body);
+  animation: kit-banner-in var(--dur-state) var(--ease-out) both;
+}
+@media (min-width: 1024px) { .kit-banner { padding: 0 var(--space-10); } }
+/* touch: the sm action is --hit-min (44 px) tall, so the strip grows around it (52 px) instead of clipping it */
+@media (pointer: coarse) { .kit-banner { height: auto; min-height: calc(var(--hit-min) + 2 * var(--space-2)); padding-block: var(--space-2); } }
+.kit-banner--you { --tint: var(--youbg); --edge: var(--youbd); }
+.kit-banner--bad { --tint: var(--badbg); --edge: var(--badbd); }
+.kit-banner__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes kit-banner-in { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Toast: bottom centre, 12 px above the phone tab bar, --btn fill, one at a time */
+.kit-toast-slot {
+  position: fixed; inset-inline: 0; z-index: var(--z-toast);
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 12px);
+  display: flex; justify-content: center; padding: 0 var(--space-6); pointer-events: none;
+}
+@media (min-width: 1024px) { .kit-toast-slot { bottom: var(--space-10); } }
+.kit-toast {
+  pointer-events: auto; display: flex; align-items: center; gap: var(--space-6);
+  max-width: 420px; min-height: 44px; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-8);
+  border-radius: 12px; background: var(--btn); color: var(--onbtn); box-shadow: var(--shadow);
+  font: var(--type-body);
+  animation: kit-toast-in var(--dur-state) var(--ease-out) both;
+}
+.kit-toast__text { min-width: 0; flex: 1; padding-block: var(--space-2); }
+.kit-toast__undo {
+  flex-shrink: 0; min-height: 32px; padding: 0 var(--space-6); border: 0; border-radius: var(--radius-btn-s);
+  background: color-mix(in oklch, var(--onbtn) 10%, transparent); color: var(--onbtn);
+  font: var(--type-strong); cursor: pointer;
+}
+.kit-toast__undo:hover { background: color-mix(in oklch, var(--onbtn) 18%, transparent); }
+.kit-toast__undo:focus-visible { outline: 2px solid var(--you); outline-offset: 2px; }
+@media (pointer: coarse) { .kit-toast__undo { min-height: var(--hit-min); } }
+@keyframes kit-toast-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Disclosure: a header row that opens and closes its body; the chevron turns a quarter */
+.kit-disclosure__head {
+  display: flex; align-items: center; gap: var(--space-4); width: 100%; min-height: var(--hit-min);
+  padding: 0; border: 0; background: none; color: var(--text3); cursor: pointer; text-align: left;
+}
+.kit-disclosure__head:hover { color: var(--text2); }
+.kit-disclosure__head:focus-visible { outline: 2px solid var(--you); outline-offset: 2px; border-radius: var(--radius-btn-s); }
+.kit-disclosure__title { flex: 1; min-width: 0; font: var(--type-label); letter-spacing: .12em; text-transform: uppercase; }
+.kit-disclosure__count { font: var(--type-meta); font-variant-numeric: tabular-nums; }
+.kit-chevron { width: 14px; height: 14px; flex-shrink: 0; transition: transform var(--dur-state) var(--ease-out); }
+[aria-expanded="true"] > .kit-chevron { transform: rotate(90deg); }
+
+/* ---------- polish kit: lone section and empty state (tests/ui/ui-polish.mjs) ---------- */
+
+/* Lone section, the layout rule: a section that stands alone on its page sits centred on wide screens, at a
+   reading width (--lone-max, or --lone-max-wide), and takes the full width on phones. Its copy reads from the start.
+   .kit-lone--center centres the copy only from 640 px up, inside the min-width query below, so under 640 px long copy
+   is never centred. */
+.kit-lone { box-sizing: border-box; width: 100%; max-width: var(--lone-max); margin-inline: auto; text-align: start; }
+.kit-lone--wide { max-width: var(--lone-max-wide); }
+@media (min-width: 640px) {
+  .kit-lone--center { text-align: center; }
+}
+@media (max-width: 639.98px) {
+  .kit-lone, .kit-lone--wide { max-width: none; text-align: start; }
+}
+
+/* Empty state (components/kit/EmptyState.tsx): an optional icon, one title line in --fs-md, a body of one or two
+   sentences in --text2 at a 52ch measure, and at most one action. size page sits in a lone section (start-aligned on
+   phones, centred from 640 px); size inline is a compact block inside a card, list or graph, always start-aligned. */
+.kit-empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-stack); padding: var(--space-section) var(--space-page); }
+.kit-empty__icon { display: inline-flex; color: var(--text3); }
+.kit-empty__icon svg { width: 22px; height: 22px; }
+.kit-empty__title { margin: 0; font-size: var(--fs-md); line-height: var(--lh-md); font-weight: 600; letter-spacing: -.005em; color: var(--text); text-wrap: balance; }
+.kit-empty__body { margin: 0; max-width: 52ch; font-size: var(--fs-base); line-height: var(--lh-base); color: var(--text2); text-wrap: pretty; }
+.kit-empty__action { margin-top: var(--space-2); }
+@media (min-width: 640px) {
+  .kit-lone--center.kit-empty { align-items: center; }
+}
+.kit-empty--inline { padding: var(--space-6) 0; gap: var(--space-3); }
+.kit-empty--inline .kit-empty__icon svg { width: 16px; height: 16px; }
+.kit-empty--inline .kit-empty__title { font-size: var(--fs-base); line-height: var(--lh-base); }
+.kit-empty--inline .kit-empty__body { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--text3); }
+
+/* reduced motion: every kit animation and transition stops (--dur-leave is 0 ms in tokens.css as well) */
+@media (prefers-reduced-motion: reduce) {
+  .kit-spin, .kit-banner, .kit-toast { animation: none !important; }
+  .kit-leave { animation-duration: 0ms !important; }
+  .kit-chevron { transition: none; }
+  .skeleton::after { display: none; }
+}

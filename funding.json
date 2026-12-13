@@ -1,0 +1,37 @@
+{
+  "version": "v1.0.0",
+  "entity": {
+    "type": "other",
+    "role": "maintainer",
+    "name": "Partwise maintainers",
+    "description": "The maintainers of Partwise."
+  },
+  "projects": [
+    {
+      "guid": "partwise",
+      "name": "Partwise",
+      "description": "Your task, cut into parts: each part gets a headless Claude Code run in its own git worktree, a critic run grades the homework, and nothing lands until you say yes.",
+      "licenses": [
+        "spdx:AGPL-3.0-only"
+      ],
+      "tags": [
+        "developer-tools",
+        "automation",
+        "git-worktree",
+        "code-review",
+        "task-runner"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "github-issue",
+        "type": "other",
+        "description": "Fund Partwise or sponsor a feature, with terms agreed per sponsor: open a GitHub issue and say what you have in mind."
+      }
+    ],
+    "plans": [],
+    "history": []
+  }
+}

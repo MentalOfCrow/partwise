@@ -1,0 +1,391 @@
+{
+  "cases": [
+    {
+      "name": "one docs file",
+      "rule": "docs-only",
+      "numstat": [
+        "21\t27\tdocs/birch-onyx.md"
+      ],
+      "class": "docs-only"
+    },
+    {
+      "name": "three docs files in different folders",
+      "rule": "docs-only",
+      "numstat": [
+        "0\t4\tdocs/reef-lumen.md",
+        "3\t3\tnotes/iris/quartz-willow.md",
+        "4\t1\tREADME.md"
+      ],
+      "class": "docs-only"
+    },
+    {
+      "name": "a large docs change: 8 files, 300 lines or more",
+      "rule": "docs-only",
+      "numstat": [
+        "61\t10\tdocs/reef-birch.md",
+        "132\t19\tdocs/birch-juniper.md",
+        "159\t52\tdocs/nectar-amber.md",
+        "40\t9\tdocs/amber-reef.md",
+        "7\t5\tdocs/cobalt-maple.md",
+        "182\t73\tdocs/lumen-pebble.md",
+        "31\t10\tdocs/pebble-harbor.md",
+        "5\t12\tdocs/fern-maple.md"
+      ],
+      "class": "docs-only"
+    },
+    {
+      "name": "a docs rename written with braces",
+      "rule": "docs-only",
+      "numstat": [
+        "9\t8\tdocs/{umber.md => velvet.md}"
+      ],
+      "class": "docs-only"
+    },
+    {
+      "name": "a docs path in quotes with a space",
+      "rule": "docs-only",
+      "numstat": [
+        "13\t5\t\"docs/velvet amber.md\""
+      ],
+      "class": "docs-only"
+    },
+    {
+      "name": "a docs path with backslashes",
+      "rule": "docs-only",
+      "numstat": [
+        "6\t1\tdocs\\quartz\\maple.md"
+      ],
+      "class": "docs-only"
+    },
+    {
+      "name": "a docs path that starts with ./",
+      "rule": "docs-only",
+      "numstat": [
+        "11\t0\t./docs/quartz-velvet.md"
+      ],
+      "class": "docs-only"
+    },
+    {
+      "name": "one test file",
+      "rule": "tests-only",
+      "numstat": [
+        "47\t5\ttests/core/fern-pebble.mjs"
+      ],
+      "class": "tests-only"
+    },
+    {
+      "name": "a large tests change: 5 files, 500 lines or more",
+      "rule": "tests-only",
+      "numstat": [
+        "29\t227\ttests/ui/cobalt-harbor.mjs",
+        "9\t67\ttests/core/amber-pebble.mjs",
+        "9\t34\ttests/server/amber-iris.mjs",
+        "223\t35\ttests/sched/lumen-dune.mjs",
+        "63\t144\ttests/ui/dune-sable.mjs"
+      ],
+      "class": "tests-only"
+    },
+    {
+      "name": "a tests rename written with braces",
+      "rule": "tests-only",
+      "numstat": [
+        "7\t4\ttests/server/{lumen.mjs => reef.mjs}"
+      ],
+      "class": "tests-only"
+    },
+    {
+      "name": "a test file in a guard folder",
+      "rule": "security-name",
+      "numstat": [
+        "3\t10\ttests/guard/quartz-willow.mjs"
+      ],
+      "class": "full"
+    },
+    {
+      "name": "a docs file and a test file, few lines",
+      "rule": "small",
+      "numstat": [
+        "1\t14\tdocs/yarrow-willow.md",
+        "9\t3\ttests/core/fern-umber.mjs"
+      ],
+      "class": "small"
+    },
+    {
+      "name": "three files, one line under the line bound (149)",
+      "rule": "small",
+      "numstat": [
+        "2\t2\tdocs/harbor-cobalt.md",
+        "107\t17\ttests/sched/fern-dune.mjs",
+        "8\t13\ttests/sched/kelp-quartz.mjs"
+      ],
+      "class": "small"
+    },
+    {
+      "name": "three files at the line bound (150)",
+      "rule": "size",
+      "numstat": [
+        "2\t18\tdocs/dune-pebble.md",
+        "8\t3\ttests/server/amber-yarrow.mjs",
+        "62\t57\ttests/sched/zinnia-umber.mjs"
+      ],
+      "class": "full"
+    },
+    {
+      "name": "four files, few lines",
+      "rule": "size",
+      "numstat": [
+        "0\t1\tdocs/cobalt-pebble.md",
+        "3\t3\tdocs/maple-thistle.md",
+        "0\t2\ttests/core/nectar-yarrow.mjs",
+        "1\t0\ttests/server/ember-fern.mjs"
+      ],
+      "class": "full"
+    },
+    {
+      "name": "five files over the line bound",
+      "rule": "size",
+      "numstat": [
+        "26\t0\tdocs/umber-ember.md",
+        "14\t111\tdocs/birch-willow.md",
+        "17\t4\ttests/core/ember-onyx.mjs",
+        "0\t54\ttests/ui/harbor-birch.mjs",
+        "60\t0\ttests/core/thistle-birch.mjs"
+      ],
+      "class": "full"
+    },
+    {
+      "name": "the server entry file",
+      "rule": "always-full-name",
+      "numstat": [
+        "2\t4\ttools/hq.mjs"
+      ],
+      "class": "full"
+    },
+    {
+      "name": "a docs file and the dispatcher",
+      "rule": "always-full-name",
+      "numstat": [
+        "0\t2\tdocs/maple-birch.md",
+        "1\t6\ttools/lib/dispatch.mjs"
+      ],
+      "class": "full"
+    },
+    {
+      "name": "a hooks file",
+      "rule": "security-name",
+      "numstat": [
+        "3\t8\ttools/hooks/yarrow-check.mjs"
+      ],
+      "class": "full"
+    },
+    {
+      "name": "a guard file in a source folder",
+      "rule": "security-name",
+      "numstat": [
+        "4\t3\tsrc/sable/guard-lumen.mjs"
+      ],
+      "class": "full"
+    },
+    {
+      "name": "a docs file whose name says security",
+      "rule": "security-name",
+      "numstat": [
+        "9\t5\tdocs/security-amber.md"
+      ],
+      "class": "full"
+    },
+    {
+      "name": "a binary file",
+      "rule": "binary",
+      "numstat": [
+        "-\t-\tdocs/images/velvet-thistle.png"
+      ],
+      "class": "full"
+    },
+    {
+      "name": "a binary file after a docs file",
+      "rule": "binary",
+      "numstat": [
+        "5\t5\tdocs/quartz-maple.md",
+        "-\t-\tdocs/images/zinnia-kelp.png"
+      ],
+      "class": "full"
+    },
+    {
+      "name": "a line that is not numstat",
+      "rule": "bad-line",
+      "numstat": [
+        "willow cobalt changed"
+      ],
+      "class": "full"
+    },
+    {
+      "name": "a bad line after a docs file",
+      "rule": "bad-line",
+      "numstat": [
+        "7\t7\tdocs/sable-yarrow.md",
+        "7 docs/reef-ember.md"
+      ],
+      "class": "full"
+    },
+    {
+      "name": "no rows at all",
+      "rule": "no-change",
+      "numstat": [],
+      "class": "full"
+    },
+    {
+      "name": "blank lines only",
+      "rule": "no-change",
+      "numstat": [
+        "",
+        "   "
+      ],
+      "class": "full"
+    },
+    {
+      "name": "thorough rigor on a docs change",
+      "rule": "rigor",
+      "numstat": [
+        "2\t3\tdocs/thistle-maple.md"
+      ],
+      "opts": {
+        "rigor": "thorough"
+      },
+      "class": "full"
+    },
+    {
+      "name": "quick rigor on a docs change",
+      "rule": "rigor",
+      "numstat": [
+        "2\t12\tdocs/thistle-quartz.md"
+      ],
+      "opts": {
+        "rigor": "quick"
+      },
+      "class": "docs-only"
+    },
+    {
+      "name": "a part outside the main repo",
+      "rule": "outside-repo",
+      "numstat": [
+        "10\t8\tdocs/iris-kelp.md"
+      ],
+      "opts": {
+        "hq": false
+      },
+      "class": "full"
+    },
+    {
+      "name": "a part with no worktree",
+      "rule": "no-worktree",
+      "numstat": [
+        "2\t1\tdocs/birch-glade.md"
+      ],
+      "opts": {
+        "worktree": false
+      },
+      "class": "full"
+    },
+    {
+      "name": "a steward, merge or QA part",
+      "rule": "full-part",
+      "numstat": [
+        "1\t1\tdocs/cobalt-kelp.md"
+      ],
+      "opts": {
+        "fullPart": true
+      },
+      "class": "full"
+    },
+    {
+      "name": "the retry after a diff-only critic hit its 10-minute end",
+      "rule": "retry",
+      "numstat": [
+        "0\t20\tdocs/sable-quartz.md"
+      ],
+      "opts": {
+        "retry": true
+      },
+      "class": "full"
+    },
+    {
+      "name": "evidence still missing after one resume, with its words",
+      "rule": "evidence",
+      "numstat": [
+        "5\t23\tdocs/quartz-lumen.md"
+      ],
+      "opts": {
+        "evidence": "no pass and fail counts for tests/sched/yarrow-zinnia.mjs"
+      },
+      "class": "full"
+    },
+    {
+      "name": "evidence still missing after one resume, no words",
+      "rule": "evidence",
+      "numstat": [
+        "0\t6\tdocs/umber-iris.md"
+      ],
+      "opts": {
+        "evidence": true
+      },
+      "class": "full"
+    },
+    {
+      "name": "work in one project site",
+      "rule": "site",
+      "numstat": [
+        "10\t4\tdocs/harbor-glade.md"
+      ],
+      "opts": {
+        "site": [
+          {
+            "repo": "../project-b-site",
+            "id": "project-b-site",
+            "branch": "agents/worker-9/project-b-site-change",
+            "head": "667ce3ad784eab938a0e9d9c040c2dc4e0d0b36f",
+            "target": "main"
+          }
+        ]
+      },
+      "class": "full"
+    },
+    {
+      "name": "work in two project sites",
+      "rule": "site",
+      "numstat": [
+        "12\t4\tdocs/sable-iris.md"
+      ],
+      "opts": {
+        "site": [
+          {
+            "repo": "../project-b-site",
+            "id": "project-b-site",
+            "branch": "agents/worker-5/project-b-site-change",
+            "head": "72a026f759c76a1a6efe366ffc569e541f2ad5d2",
+            "target": "main"
+          },
+          {
+            "repo": "../project-c-site",
+            "id": "project-c-site",
+            "branch": "agents/worker-8/project-c-site-change",
+            "head": "83f12cecc5fce3b14c08cee4fd42a45f0c7c911f",
+            "target": "main"
+          }
+        ]
+      },
+      "class": "full"
+    },
+    {
+      "name": "an empty site list on a tests change",
+      "rule": "site",
+      "numstat": [
+        "16\t22\ttests/core/lumen-yarrow.mjs"
+      ],
+      "opts": {
+        "site": []
+      },
+      "class": "tests-only"
+    }
+  ]
+}

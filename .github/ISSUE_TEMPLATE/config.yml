@@ -1,0 +1,2 @@
+# Every issue goes through a form, so every reporter sees the note about scrubbing secrets first.
+blank_issues_enabled: false

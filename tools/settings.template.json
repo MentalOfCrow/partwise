@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "node \"<partwise-dir>/tools/hooks/pretooluse-guard.mjs\"", "timeout": 30 }
+        ]
+      }
+    ]
+  }
+}

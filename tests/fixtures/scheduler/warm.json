@@ -1,0 +1,78 @@
+{
+  "policy": {},
+  "limits": {
+    "worker-1": [
+      {
+        "model": null,
+        "event": {
+          "type": "rate_limit_event",
+          "rate_limit_info": {
+            "status": "allowed",
+            "rateLimitType": "five_hour",
+            "utilization": 0.25,
+            "resetsAt": "+192m",
+            "unifiedWindows": {
+              "five_hour": {
+                "utilization": 0.25,
+                "resetsAt": "+192m"
+              },
+              "seven_day": {
+                "utilization": 0.2,
+                "resetsAt": "+5395m"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "worker-2": [
+      {
+        "model": null,
+        "event": {
+          "type": "rate_limit_event",
+          "rate_limit_info": {
+            "status": "allowed",
+            "rateLimitType": "five_hour",
+            "utilization": 0.64,
+            "resetsAt": "+36m",
+            "unifiedWindows": {
+              "five_hour": {
+                "utilization": 0.64,
+                "resetsAt": "+36m"
+              },
+              "seven_day": {
+                "utilization": 0.18,
+                "resetsAt": "+6737m"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "worker-3": [
+      {
+        "model": null,
+        "event": {
+          "type": "rate_limit_event",
+          "rate_limit_info": {
+            "status": "allowed_warning",
+            "rateLimitType": "five_hour",
+            "utilization": 0.93,
+            "resetsAt": "-28m",
+            "unifiedWindows": {
+              "five_hour": {
+                "utilization": 0.93,
+                "resetsAt": "-28m"
+              },
+              "seven_day": {
+                "utilization": 0.53,
+                "resetsAt": "+6174m"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "rests": {}
+}

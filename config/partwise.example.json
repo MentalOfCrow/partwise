@@ -1,0 +1,28 @@
+{
+  "_about": "Partwise reads partwise.local.json from this folder when it is there and runs on these defaults when it is not. Copy this file to partwise.local.json (git ignores that one), then make it yours. Every value here is made up. Partwise reads the file once, when it starts.",
+  "_keys": {
+    "stateDir": "the state folder: tasks, runtime, comms and the dashboard data live in it. Relative to the code root, or absolute. Git ignores the default one. HQ_ENV wins over it.",
+    "projectsRoot": "the root folder: where a relative project path starts, and where a task with no project runs. Relative to the code root, or absolute. Empty means the folder that holds this repo.",
+    "projects": "the repos the merge queue, the git scan and the dashboard watch. id: letters, digits, dot, dash or underscore. name: what the dashboard shows. path: the folder, relative to projectsRoot or absolute. deploysOnMain: true when a push to the default branch goes live somewhere.",
+    "displayName": "what the dashboard calls you.",
+    "worktreeRoot": "the one folder every repo's worktrees go in. Relative to the code root, or absolute. Empty means a worktrees folder inside the data folder.",
+    "dataRoot": "Partwise's data folder for big files, such as worktrees and build caches. Relative to the code root, or absolute. Empty means a partwise-data folder in your home folder.",
+    "timeZone": "the time zone for task ids and the times the server writes in its messages and logs, as an IANA zone id. Empty means the machine's own zone, and so does an id the system does not know.",
+    "longRunChecks": "true turns on the Health page's optional Before a long run group: read-only checks of the machine that a long unattended run depends on, such as whether it may sleep. Off by default.",
+    "notify": "a ping when something happens, off unless on is true. webhook: an http or https address that gets each event as a JSON POST; empty means none. command: a program and its arguments as a list of strings, run with no shell, that reads each event as one JSON line on its standard input and never in its arguments; an empty list means none. With both set, both get it. includeText: true adds the task text; by default only the event, the task id and the title go out. events: which of needs-you, part-landed, task-done and guard-hold to send. Each target gets 5 seconds, and a slow or broken one never holds up a run.",
+    "spend": "daily caps, off when left out: { \"dailyTokens\": <n>, \"dailyDollars\": <n>, \"prices\": { \"<model id>\": <dollars per million tokens>, \"default\": <dollars per million tokens> } }. Partwise reads this key again whenever the file changes, so it needs no restart."
+  },
+  "stateDir": ".partwise",
+  "projectsRoot": "",
+  "displayName": "you",
+  "projects": [
+    { "id": "project-a", "name": "Project A", "path": "project-a", "deploysOnMain": false },
+    { "id": "project-b", "name": "Project B", "path": "project-b", "deploysOnMain": false },
+    { "id": "project-c", "name": "Project C", "path": "project-c", "deploysOnMain": true }
+  ],
+  "worktreeRoot": "",
+  "dataRoot": "",
+  "timeZone": "",
+  "longRunChecks": false,
+  "notify": { "on": false, "webhook": "", "command": [], "includeText": false, "events": ["needs-you", "part-landed", "task-done", "guard-hold"] }
+}

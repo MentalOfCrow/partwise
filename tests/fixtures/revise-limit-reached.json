@@ -1,0 +1,116 @@
+{
+  "task": {
+    "id": "20250602-0943-e288",
+    "text": "Keep the retry timer value after a reload in Project D, with a test for it.",
+    "mode": "fleet",
+    "status": "running",
+    "project": "project-d",
+    "by": "user",
+    "created": "2025-06-02T09:43:00.000Z"
+  },
+  "part": {
+    "n": 1,
+    "title": "Keep the retry timer value after a reload",
+    "kind": "code",
+    "status": "revise-limit",
+    "round": 2,
+    "maxRounds": 2,
+    "owner": "worker-8",
+    "authors": [
+      "worker-8"
+    ],
+    "acceptance": [
+      "The retry timer keeps its value after a reload.",
+      "tests/core/yarrow-reef.mjs covers the reload."
+    ],
+    "branch": "agents/worker-8/20250602-0943-e288-p1",
+    "base": "main",
+    "critic": {
+      "round": 2,
+      "verdict": "REVISE",
+      "notes": "The retry timer keeps its value now, but tests/core/yarrow-reef.mjs has no case for a reload.",
+      "evidence": "line 2",
+      "seat": "worker-4",
+      "time": "2025-06-02T11:33:00.000Z",
+      "head": "7c0c9fd30aa2a00b8e927f545e442bf95d8c8df7"
+    },
+    "waiting": "the critic still wants changes after the last round"
+  },
+  "verdicts": [
+    {
+      "round": 1,
+      "verdict": "REVISE",
+      "notes": "The retry timer still starts empty after a reload; keep its last value.",
+      "evidence": "line 1",
+      "seat": "worker-4",
+      "time": "2025-06-02T10:26:00.000Z",
+      "head": "e6b714d78d670b324c801e9adb40fd49fd776daa"
+    },
+    {
+      "round": 2,
+      "verdict": "REVISE",
+      "notes": "The retry timer keeps its value now, but tests/core/yarrow-reef.mjs has no case for a reload.",
+      "evidence": "line 2",
+      "seat": "worker-4",
+      "time": "2025-06-02T11:33:00.000Z",
+      "head": "7c0c9fd30aa2a00b8e927f545e442bf95d8c8df7"
+    }
+  ],
+  "control": {
+    "task": {
+      "id": "20250602-0952-79cd",
+      "text": "Show the welcome screen label on narrow screens in Project D.",
+      "mode": "fleet",
+      "status": "done",
+      "project": "project-d",
+      "by": "user",
+      "created": "2025-06-02T09:52:00.000Z"
+    },
+    "part": {
+      "n": 1,
+      "title": "Show the welcome screen label on narrow screens",
+      "kind": "code",
+      "status": "done",
+      "round": 2,
+      "maxRounds": 2,
+      "owner": "worker-8",
+      "authors": [
+        "worker-8"
+      ],
+      "acceptance": [
+        "The welcome screen shows its label at every width."
+      ],
+      "branch": "agents/worker-8/20250602-0952-79cd-p1",
+      "base": "main",
+      "critic": {
+        "round": 2,
+        "verdict": "PASS",
+        "notes": "The welcome screen shows its label on every width, and tests/ui/onyx-glade.mjs covers it.",
+        "evidence": "",
+        "seat": "worker-4",
+        "time": "2025-06-02T11:22:00.000Z",
+        "head": "195c761ad6cf2b886fa644d137c958f7a1ba38c8"
+      }
+    },
+    "verdicts": [
+      {
+        "round": 1,
+        "verdict": "REVISE",
+        "notes": "The welcome screen hides its label on narrow screens.",
+        "evidence": "line 1",
+        "seat": "worker-4",
+        "time": "2025-06-02T10:33:00.000Z",
+        "head": "533a256f922ce5b230c681d9a4e7b8e27f7d604b"
+      },
+      {
+        "round": 2,
+        "verdict": "PASS",
+        "notes": "The welcome screen shows its label on every width, and tests/ui/onyx-glade.mjs covers it.",
+        "evidence": "",
+        "seat": "worker-4",
+        "time": "2025-06-02T11:22:00.000Z",
+        "head": "195c761ad6cf2b886fa644d137c958f7a1ba38c8"
+      }
+    ]
+  }
+}

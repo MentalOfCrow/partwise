@@ -1,0 +1,15 @@
+{
+  "n": 1,
+  "title": "One settings file for the empty state",
+  "owner": "worker-7",
+  "kind": "code",
+  "status": "paused",
+  "round": 1,
+  "maxRounds": 2,
+  "attempts": [],
+  "paused": {
+    "since": "2025-06-02T10:33:00.000Z",
+    "rule": "write-outside",
+    "reason": "held a write to <home>/glade/onyx-yarrow.json, outside the part's worktree"
+  }
+}

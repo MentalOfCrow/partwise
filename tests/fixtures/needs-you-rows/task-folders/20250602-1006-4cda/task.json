@@ -1,0 +1,12 @@
+{
+  "id": "20250602-1006-4cda",
+  "text": "Move the empty state settings into one file in Project D.",
+  "mode": "fleet",
+  "status": "running",
+  "project": "project-d",
+  "by": "user",
+  "created": "2025-06-02T10:06:00.000Z",
+  "updated": "2025-06-02T10:54:00.000Z",
+  "needsInput": false,
+  "messages": []
+}

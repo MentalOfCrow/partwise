@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "parts": {
+    "20250602-0718-c0c9/2": {
+      "taskId": "20250602-0718-c0c9",
+      "part": 2,
+      "seat": "worker-6",
+      "project": "project-e",
+      "finishedAt": "2025-06-02T08:18:00.000Z",
+      "lines": [
+        "Pick the trial length for the export button: 7 or 14 days?",
+        "Turn on the new status badge for everyone?"
+      ]
+    },
+    "20250602-0720-46c7/1": {
+      "taskId": "20250602-0720-46c7",
+      "part": 1,
+      "seat": "worker-9",
+      "project": "project-a",
+      "finishedAt": "2025-06-02T08:05:00.000Z",
+      "lines": [
+        "Should I land branch agents/worker-9/20250602-0600-c295-p1 into main now?"
+      ]
+    },
+    "20250601-0738-65c8/1": {
+      "taskId": "20250601-0738-65c8",
+      "part": 1,
+      "seat": "worker-7",
+      "project": "project-c",
+      "finishedAt": "2025-06-01T08:00:00.000Z",
+      "lines": [
+        "Keep the old progress bar text on the home page?"
+      ]
+    },
+    "20250602-0746-70a7/1": {
+      "taskId": "20250602-0746-70a7",
+      "part": 1,
+      "seat": "worker-8",
+      "project": "project-b",
+      "finishedAt": "2025-06-02T08:38:00.000Z",
+      "lines": [
+        "Which order should the color theme list use, newest or oldest first?"
+      ]
+    },
+    "20250602-0826-fb9e/1": {
+      "taskId": "20250602-0826-fb9e",
+      "part": 1,
+      "seat": "worker-5",
+      "project": "project-d",
+      "finishedAt": "2025-06-02T08:48:00.000Z",
+      "lines": [
+        "Send the empty state note to the Project D list this week?"
+      ]
+    }
+  }
+}

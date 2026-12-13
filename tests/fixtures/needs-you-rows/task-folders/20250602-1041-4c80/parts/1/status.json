@@ -1,0 +1,15 @@
+{
+  "n": 1,
+  "title": "A darker date picker",
+  "owner": "worker-4",
+  "kind": "code",
+  "status": "paused",
+  "round": 1,
+  "maxRounds": 2,
+  "attempts": [],
+  "paused": {
+    "since": "2025-06-02T11:01:00.000Z",
+    "rule": "rm-recursive",
+    "reason": "held a recursive delete outside the part's worktree"
+  }
+}

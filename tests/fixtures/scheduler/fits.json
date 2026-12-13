@@ -1,0 +1,54 @@
+{
+  "policy": {},
+  "limits": {
+    "worker-1": [
+      {
+        "model": null,
+        "event": {
+          "type": "rate_limit_event",
+          "rate_limit_info": {
+            "status": "allowed",
+            "rateLimitType": "five_hour",
+            "utilization": 0.67,
+            "resetsAt": "+100m",
+            "unifiedWindows": {
+              "five_hour": {
+                "utilization": 0.67,
+                "resetsAt": "+100m"
+              },
+              "seven_day": {
+                "utilization": 0.19,
+                "resetsAt": "+5697m"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "worker-2": [
+      {
+        "model": null,
+        "event": {
+          "type": "rate_limit_event",
+          "rate_limit_info": {
+            "status": "allowed",
+            "rateLimitType": "five_hour",
+            "utilization": 0.88,
+            "resetsAt": "+4m",
+            "unifiedWindows": {
+              "five_hour": {
+                "utilization": 0.88,
+                "resetsAt": "+4m"
+              },
+              "seven_day": {
+                "utilization": 0.15,
+                "resetsAt": "+2636m"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "rests": {}
+}

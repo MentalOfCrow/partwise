@@ -1,0 +1,12 @@
+{
+  "id": "20250602-0932-0cec",
+  "text": "Add a page size choice to the search box in Project B.",
+  "mode": "fleet",
+  "status": "running",
+  "project": "project-b",
+  "by": "user",
+  "created": "2025-06-02T09:32:00.000Z",
+  "updated": "2025-06-02T10:21:00.000Z",
+  "needsInput": true,
+  "messages": []
+}

@@ -1,0 +1,14 @@
+{
+  "_note": "Made-up KnownWords for tests/ui/streamer-swap.mjs. Every value is invented. {winhome}, {posixhome} and {drive} are filled in by the test at run time, so no file holds a whole folder path.",
+  "workers": [
+    "quillpine-zephra", "quillpine-kolbe", "quillpine-ottilie", "quillpine-brannock", "quillpine-vesperine",
+    "marrowfen-zephra", "marrowfen-kolbe", "marrowfen-ottilie", "marrowfen-brannock", "marrowfen-vesperine"
+  ],
+  "personas": ["zephra", "kolbe", "ottilie", "brannock", "vesperine"],
+  "orgs": ["Quillpine", "Marrowfen"],
+  "projects": ["Lumenwick", "Driftcalc", "Paperheron", "orchardine-portal", "Tidewell Notes"],
+  "owner": ["Tobias Wrenfield", "Wrenfield", "twrenfield"],
+  "emails": ["tobias.wren@example.com", "desk.marrow@example.org", "builds.lumen@example.net"],
+  "hosts": ["quillpine.example", "relay.marrowfen.example", "tidewell-box.mesh0f3c.example"],
+  "paths": ["{winhome}\\Work Bench\\Quill Studio", "{posixhome}/marrowfen/repo", "{drive}\\scratch\\lumenwick-cache"]
+}

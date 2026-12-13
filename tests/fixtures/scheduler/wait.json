@@ -1,0 +1,30 @@
+{
+  "policy": {},
+  "limits": {
+    "run": [
+      {
+        "model": null,
+        "event": {
+          "type": "rate_limit_event",
+          "rate_limit_info": {
+            "status": "allowed_warning",
+            "rateLimitType": "five_hour",
+            "utilization": 0.96,
+            "resetsAt": "+14m",
+            "unifiedWindows": {
+              "five_hour": {
+                "utilization": 0.96,
+                "resetsAt": "+14m"
+              },
+              "seven_day": {
+                "utilization": 0.22,
+                "resetsAt": "+7659m"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "rests": {}
+}

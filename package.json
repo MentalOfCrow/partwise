@@ -1,0 +1,49 @@
+{
+  "name": "partwise",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Your task, cut into parts: each part gets a headless Claude Code run in its own git worktree, a critic run grades the homework, and by default nothing lands until you say yes.",
+  "keywords": [
+    "claude-code",
+    "parallel-agents",
+    "git-worktree",
+    "coding-agents",
+    "agent-orchestration",
+    "orchestrator",
+    "multi-agent",
+    "ai-agents",
+    "ai-code-review",
+    "code-review",
+    "human-in-the-loop",
+    "guardrails",
+    "developer-tools",
+    "cli",
+    "self-hosted",
+    "orchestration",
+    "coding-agent",
+    "git-worktrees",
+    "worktree",
+    "agentic-coding",
+    "claude",
+    "ai-coding"
+  ],
+  "homepage": "https://github.com/nimbarkparam/partwise#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nimbarkparam/partwise.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nimbarkparam/partwise/issues"
+  },
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "bin": {
+    "partwise": "bin/partwise.mjs"
+  },
+  "scripts": {
+    "test": "node tests/lib/run-all.mjs"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

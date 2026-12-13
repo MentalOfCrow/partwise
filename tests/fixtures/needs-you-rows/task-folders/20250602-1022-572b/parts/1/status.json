@@ -1,0 +1,15 @@
+{
+  "n": 1,
+  "title": "Rename the upload form labels",
+  "owner": "worker-9",
+  "kind": "code",
+  "status": "needs_input",
+  "round": 1,
+  "maxRounds": 2,
+  "attempts": [],
+  "needsInput": {
+    "question": "Should the upload form labels use title case?",
+    "asked": "2025-06-02T10:45:00.000Z",
+    "seat": "worker-9"
+  }
+}
